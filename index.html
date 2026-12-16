@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aksara Hati | Toko Buku</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+
+    <div class="logo">
+      AKSARA HATI.
+    </div>
+
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#buku">Katalog</a>
+      <a href="#tentang">Tentang</a>
+
+      <span id="userStatus">
+        Pengunjung
+      </span>
+
+      <button
+        class="btn"
+        id="loginBtn"
+        onclick="openLogin()"
+      >
+        Login
+      </button>
+
+      <button
+        class="btn"
+        id="logoutBtn"
+        onclick="logout()"
+      >
+        Logout
+      </button>
+
+    </nav>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <h1>
+          Setiap Buku Memiliki Cerita,
+          Setiap Hati Memiliki Aksara.
+        </h1>
+
+        <p>
+          Selamat datang di Aksara Hati.
+          Temukan karya sastra, cerita, dan perjalanan kehidupan
+          melalui setiap halaman buku.
+        </p>
+
+        <a href="#buku" class="btn">
+          Jelajahi Buku
+        </a>
+
+      </div>
+
+      <img
+        src="https://placehold.co/400x550/e8ddce/76533b?text=AKSARA+HATI"
+        alt="Aksara Hati"
+      >
+
+    </section>
+
+
+    <!-- KATALOG BUKU -->
+    <section id="buku">
+
+      <div class="section-title">
+
+        <h2>Koleksi Buku</h2>
+
+        <p>
+          Temukan cerita yang ingin kamu baca.
+        </p>
+
+      </div>
+
+
+      <div class="books">
+
+        <!-- BUKU PERTAMA -->
+        <div class="book-card">
+
+          <div class="book-cover">
+            Kita Memang Punya Pilihan,
+            Namun Allah Punya Takdir
+          </div>
+
+          <h3>
+            Kita Memang Punya Pilihan,
+            Namun Allah Punya Takdir
+          </h3>
+
+          <p class="price">
+            Rp85.000
+          </p>
+
+          <button
+            class="btn"
+            onclick="addCart('Kita Memang Punya Pilihan, Namun Allah Punya Takdir')"
+          >
+            Tambahkan ke Keranjang
+          </button>
+
+        </div>
+
+
+        <!-- BUKU KEDUA -->
+        <div class="book-card">
+
+          <div class="book-cover">
+            SEKADAR DIARY AKSA
+          </div>
+
+          <h3>
+            Sekadar Diary Aksa
+          </h3>
+
+          <p class="price">
+            Segera Hadir
+          </p>
+
+          <button
+            class="btn"
+            onclick="alert('Buku segera hadir!')"
+          >
+            Lihat Buku
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TENTANG AKSARA HATI -->
+    <section class="about" id="tentang">
+
+      <div class="section-title">
+
+        <h2>
+          Tentang Aksara Hati
+        </h2>
+
+        <p>
+          Aksara Hati adalah ruang untuk merangkai cerita,
+          menyampaikan perasaan, dan mengabadikan makna
+          melalui tulisan.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h2>
+      AKSARA HATI
+    </h2>
+
+    <p>
+      Merangkai Kata, Mengabadikan Makna.
+    </p>
+
+    <p>
+      © 2026 Aksara Hati. All Rights Reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+
+    <div class="login-box">
+
+      <span
+        class="close"
+        onclick="closeLogin()"
+      >
+        &times;
+      </span>
+
+      <h2 id="formTitle">
+        Selamat Datang
+      </h2>
+
+      <p id="formDesc">
+        Masuk ke akun Aksara Hati
+      </p>
+
+
+      <form id="authForm">
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Nama lengkap"
+          autocomplete="name"
+        >
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Alamat Email"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Kata Sandi"
+          minlength="6"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          class="btn"
+          type="submit"
+          id="submitBtn"
+        >
+          Login
+        </button>
+
+      </form>
+
+
+      <p
+        class="switch"
+        onclick="switchForm()"
+        id="switchText"
+      >
+        Belum punya akun? Daftar
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JAVASCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
